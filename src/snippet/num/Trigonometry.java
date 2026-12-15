@@ -4,7 +4,7 @@
  */
 
 /*
- * 2026.4.30
+ * 2026.12.15
  */
 package snippet.num;
 
@@ -258,8 +258,10 @@ public final class Trigonometry {
      * @return cos(x) - 1
      */
     public static double cosm1(double x) {
+        // for small x (|x| < pi/4), calculate as follows
+        // cos(x) - 1 = -sin(x)^2 / (1 + cos(x))
         double absX = Math.abs(x);
-        if (absX < (Math.PI * 0.5)) {
+        if (absX < (Math.PI * 0.25)) {
             double sinAbsX = Math.sin(absX);
             double sinx2 = sinAbsX * sinAbsX;
             return -sinx2 / (1d + Math.sqrt(1 - sinx2));
@@ -274,8 +276,10 @@ public final class Trigonometry {
      * @return cos(x) - 1
      */
     public static double cosm1pi(double x) {
+        // for small x (|x| < 1/4), calculate as follows
+        // cos(pi*x) - 1 = -sin(pi*x)^2 / (1 + cos(pi*x))
         double absX = Math.abs(x);
-        if (absX < 0.5) {
+        if (absX < 0.25) {
             double sinpiAbsX = sinpi(absX);
             double sinpix2 = sinpiAbsX * sinpiAbsX;
             return -sinpix2 / (1d + Math.sqrt(1 - sinpix2));
