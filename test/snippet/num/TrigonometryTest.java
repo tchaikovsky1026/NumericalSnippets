@@ -353,6 +353,20 @@ final class TrigonometryTest {
         @DataPoints
         public static double[] xs;
 
+        @DataPoints
+        public static double[] xs_special;
+
+        @BeforeClass
+        public static void before_prepareXSpecial() {
+            xs_special = new double[] {
+                    1E-10, -1E-10,
+                    0.5 + 1E-10, 0.5 - 1E-10,
+                    -0.5 + 1E-10, -0.5 - 1E-10,
+                    1 + 1E-10, 1 - 1E-10,
+                    -1 + 1E-10, -1 - 1E-10,
+            };
+        }
+
         @BeforeClass
         public static void before_prepareX() {
             double xMin = -10d;

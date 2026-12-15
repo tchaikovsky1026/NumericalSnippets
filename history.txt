@@ -1,3 +1,6 @@
+release/2026-12-15:
+- Trigonometry.cosm1, cosm1pi のバグ修正
+
 release/2026-04-30:
 - 内部のリファクタ.
 - Javadocを英語対応.
